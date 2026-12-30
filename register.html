@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Research Bootcamp &amp; Hackathon 2027 | ElectroFusion</title>
+<link rel="stylesheet" href="bootcamp/form.css">
+</head>
+<body>
+<main>
+<header><a href="index.html">ElectroFusion</a><span>TIET PATIALA</span></header>
+<form id="registration" method="post" hidden>
+<section class="intro">
+<h1>From Idea to Research Papers | Research Bootcamp &amp; Hackathon 2027</h1>
+<p>Join ElectroFusion Research Society, TIET, for a 4-day research bootcamp and hackathon from <strong>11–14 January 2027</strong> at <strong>Activity Space 1, TIET Patiala</strong>.</p>
+<p>Learn the fundamentals of research paper writing, develop innovative ideas, participate in a research proposal sprint and showcase your work before a faculty panel.</p>
+<p>👥 <strong>Team Size:</strong> 3–5 members<br>💰 <strong>Registration Fee:</strong> ₹100 per team<br>🏆 <strong>Prizes worth ₹10,000!</strong></p>
+<p><strong>Important:</strong> UPI payment details and instructions are provided in this form. Please complete the registration and payment process to confirm your team's participation.</p>
+<p>Get ready to think, innovate and take your first step into research! 💡</p>
+<aside id="notice">Review only · Use sample details and a test image. Do not pay.</aside>
+<div class="required">* Indicates required question</div>
+</section>
+<section>
+<label for="email">Email <em>*</em></label>
+<input type="email" maxlength="254" id="email" placeholder="Your email address" autocomplete="email" required>
+<div id="auth"></div>
+<label class="check"><input type="checkbox" required id="record"><span>Record <strong id="address">my email</strong> as the email to be included with my response</span></label>
+</section>
+<div id="questions"></div>
+<section><h2>UPI Details</h2>
+<p>UPI ID · <strong>917082626617@wahdfcbank</strong></p>
+<p>Please provide the transaction ID and payment screenshot below. The UPI QR code is shown in the next section.</p>
+<aside>Preview only. Do not transfer money. Use a sample transaction ID and an unrelated test image.</aside>
+</section>
+<section><h2>UPI QR code</h2>
+<div class="payment">AYUSH GUPTA<img src="bootcamp/upi.svg" alt="UPI QR for Ayush Gupta. Do not pay during review."><strong>Real payment QR · Do not pay</strong></div>
+</section>
+<section><label for="txn">Transaction id <em>*</em></label>
+<input id="txn" required maxlength="100" placeholder="Your answer"></section>
+<section><label for="proof">Payment Screenshot <em>*</em></label>
+<p class="hint">Upload one JPEG, PNG or WebP image. Max 10 MB.</p>
+<input id="proof" type="file" accept="image/jpeg,image/png,image/webp" required>
+<img id="thumb" alt="Selected screenshot" hidden>
+</section>
+<section><label for="domain">Interested Research Domain <em>*</em></label>
+<input id="domain" required maxlength="250" placeholder="Your answer"></section>
+<p id="error" role="alert"></p>
+<footer><button id="send">Submit</button><button type="reset" class="text">Clear form</button></footer>
+</form>
+<section id="success" class="intro" hidden tabindex="-1"><h1 id="result"></h1><p id="message"></p><a href="register.html">Start another response</a></section>
+<noscript>Enable JavaScript to use the registration form.</noscript>
+</main>
+<script src="bootcamp/connect.js"></script>
+<script src="bootcamp/form.js"></script>
+</body></html>

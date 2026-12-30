@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><title>Team responses | ElectroFusion</title>
+<link rel="stylesheet" href="bootcamp/form.css"></head>
+<body><main>
+<header><a href="register.html">ElectroFusion</a><span>REVIEWERS</span></header>
+<section class="intro"><h1>Bootcamp responses</h1>
+<div id="login" hidden><label for="email">Reviewer email</label>
+<input id="email" type="email" autocomplete="email" required><div id="auth"></div></div>
+<p id="error" role="alert"></p>
+<button id="exit" hidden>Sign out</button>
+</section>
+<div id="list"></div>
+</main>
+<script src="bootcamp/connect.js"></script>
+<script>
+if (!connected) byId('error').textContent='Offline review. The private database is not connected.';
+else {
+  byId('login').hidden=false;
+  authenticate(load,false);
+}
+byId('exit').onclick=async()=>{
+  byId('list').replaceChildren();
+  try { await request('/auth/v1/logout',{}); } finally {sessionToken=null;location.reload()}
+};
+async function load(){
+  byId('exit').hidden=false;
+  byId('error').textContent='';
+  const rows=await request('/rest/v1/rpc/bootcamp_responses',{});
+  byId('list').textContent=rows.length+' test responses';
+  for(const row of rows){
+    const card=document.createElement('section');
+    const add=(tag,text)=>{
+      const item=document.createElement(tag);
+      item.textContent=text;
+      card.append(item);
+      return item;
+    };
+    add('h2',row.team);
+    add('p',row.contact+' · '+new Date(row.created_at).toLocaleString());
+    for(const m of row.members) add('p',[m.name,m.email,m.roll].join(' · '));
+    add('p','Domain · '+row.domain);
+    add('p','Transaction ID · '+row.txn);
+    const btn=add('button','View screenshot');
+    btn.onclick=async()=>{
+      btn.disabled=true;
+      try {
+        const image=await request('/rest/v1/rpc/bootcamp_proof',{response_id:row.id});
+        const img=add('img','');
+        img.className='proof';
+        img.alt='Payment screenshot for '+row.team;
+        img.src='data:'+row.mime+';base64,'+image;
+        btn.remove();
+      }catch(e){btn.disabled=false;byId('error').textContent=e.message}
+    };
+    byId('list').append(card);
+  }
+}
+</script></body></html>
